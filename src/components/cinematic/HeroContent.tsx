@@ -102,7 +102,7 @@ export default function HeroContent({
       {/* soft floor shade so the bottom row stays readable over the sofa / floor */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/35 to-transparent" />
 
-      <div className="relative flex h-full flex-col px-6 pb-24 pt-28 md:px-[5vw] md:pb-10 md:pt-24">
+      <div className="relative flex h-full flex-col px-6 pb-12 pt-28 md:px-[5vw] md:pb-10 md:pt-24">
         {/* main copy block, vertically centred in the space above the trust row */}
         <div className="flex flex-1 flex-col justify-center">
           <p className="hero-fade flex items-center gap-5 text-[10px] font-medium uppercase tracking-[0.42em] text-ivory/85 md:text-[10px]">
@@ -138,10 +138,10 @@ export default function HeroContent({
 
           <div className="hero-fade mt-9 flex flex-wrap items-center gap-4">
             <a
-              href="#collection"
+              href="/collections"
               className="group inline-flex items-center gap-5 rounded-full bg-[#f8e5cd] py-1 pl-6 pr-2 text-sm font-medium text-charcoal transition-transform duration-300 hover:scale-[1.02] active:scale-95"
             >
-              Explore Our Collection
+              Shop Blinds Now
               <span className="grid h-10 w-10 place-items-center rounded-full bg-charcoal text-ivory transition-transform duration-300 group-hover:translate-x-0.5">
                 <Icon size={18} className="[stroke-width:1.8]">
                   <path d="M5 12h14M13 6l6 6-6 6" />
@@ -182,7 +182,7 @@ export default function HeroContent({
       <div
         role="group"
         aria-label="Light control"
-        className="hero-fade absolute inset-x-0 bottom-6 mx-auto flex w-fit items-center rounded-full border border-ivory/30 bg-black/20 p-1.5 text-sm backdrop-blur-md md:inset-x-auto md:bottom-8 md:right-[3vw] md:mx-0"
+        className="hero-fade absolute inset-x-0 bottom-6 mx-auto hidden w-fit items-center md:flex rounded-full border border-ivory/30 bg-black/20 p-1.5 text-sm backdrop-blur-md md:inset-x-auto md:bottom-8 md:right-[3vw] md:mx-0"
       >
         {(Object.keys(MODES) as Mode[]).map((m) => (
           <button

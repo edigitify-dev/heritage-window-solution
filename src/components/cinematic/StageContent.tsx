@@ -17,10 +17,26 @@ const hiddenStyle = { opacity: 0, visibility: "hidden" } as const;
 /** Finale showcase (right side, 4 tiles). Swap `src` for your own photos, e.g. "/images/projects/work-1.webp".
  *  Until then these reuse existing product photos as stand-ins. */
 const WORKS = [
-  { src: "/images/products/zebra-blinds.webp", label: "Living room" },
-  { src: "/images/products/wooden-blinds.webp", label: "Home office" },
-  { src: "/images/products/roman-blinds.webp", label: "Bedroom" },
-  { src: "/images/products/roller-blinds.webp", label: "Workspace" },
+  {
+    src: "/images/products/zebra-blinds.webp",
+    slug: "zebra-blinds",
+    label: "Living room",
+  },
+  {
+    src: "/images/products/wooden-blinds.webp",
+    slug: "wooden-blinds",
+    label: "Home office",
+  },
+  {
+    src: "/images/products/roman-blinds.webp",
+    slug: "roman-blinds",
+    label: "Bedroom",
+  },
+  {
+    src: "/images/products/roller-blinds.webp",
+    slug: "roller-blinds",
+    label: "Workspace",
+  },
 ];
 
 /** Outer element does the positioning (Tailwind transforms); the inner [data-stage] element is the one scroll animates.
@@ -195,7 +211,7 @@ export default function StageContent({
         <h2 className={title}>{C.collection.title}</h2>
         <p className={body}>{C.collection.body}</p>
         <Link
-          href="/#collection"
+          href="/collections"
           aria-label="View the full collection"
           className="pointer-events-auto mt-8 flex h-10 w-10 items-center justify-center rounded-full border border-ivory/60 text-ivory transition-colors hover:bg-ivory/15"
         >
@@ -228,39 +244,64 @@ export default function StageContent({
         </ul>
       </Block>
 
-      {/* finale: dark charcoal text on the light veil, so no scrim here */}
+      {/* finale: dark charcoal text on the light veil, so no scrim here.
+          Phones: headline on top, 2x2 tiles under it. md+: headline left, tiles right (clear of the stage numbers). */}
       <Block id="finale" pos="inset-0" inner="h-full">
-        {/* left: the closing line */}
-        <div className="absolute left-6 top-1/2 flex -translate-y-1/2 gap-6 md:left-16">
-          <span className="w-px self-stretch bg-charcoal/50" />
-          <p className="text-sm uppercase leading-loose tracking-[0.4em] text-charcoal">
-            {C.finale.text[0]}
-            <br />
-            {C.finale.text[1]}
-          </p>
-        </div>
+        <div className="flex h-full flex-col justify-center gap-7 px-6 pb-16 pt-24 md:flex-row md:items-center md:justify-between md:gap-10 md:pb-0 md:pl-16 md:pr-[8vw] md:pt-0">
+          {/* closing statement */}
+          <div className="max-w-xl">
+            <div className="flex items-center gap-4">
+              <span className="h-px w-10 bg-bronze" />
+              <p className="text-[11px] uppercase tracking-[0.3em] text-charcoal/60">
+                Selected work
+              </p>
+            </div>
+            <h2 className="h-display mt-4 text-5xl leading-[0.95] text-charcoal sm:text-6xl lg:text-7xl xl:text-8xl">
+              {C.finale.text[0]}{" "}
+              <em className="font-light italic text-bronze">
+                {C.finale.text[1]}
+              </em>
+            </h2>
+            <p className="mt-5 hidden max-w-sm text-base leading-relaxed text-charcoal/70 sm:block">
+              From living rooms to workspaces, every window styled to suit the
+              space it lives in.
+            </p>
+            <Link
+              href="/collections"
+              className="pointer-events-auto group mt-6 inline-flex items-center gap-3 bg-charcoal px-7 py-3.5 text-sm text-ivory transition hover:bg-bronze md:mt-8"
+            >
+              Shop the collection
+              <span
+                aria-hidden
+                className="transition-transform group-hover:translate-x-1"
+              >
+                →
+              </span>
+            </Link>
+          </div>
 
-        {/* right: selected work, 2 x 2 (desktop only; leaves room for the stage numbers at the far right) */}
-        <div className="absolute right-[7vw] top-1/2 hidden -translate-y-1/2 md:block">
-          <p className="mb-5 text-[11px] uppercase tracking-[0.3em] text-charcoal/60">
-            Selected work
-          </p>
-          <ul className="pointer-events-auto grid w-[min(34vw,50vh)] grid-cols-2 gap-4">
+          {/* gallery: 2 x 2, sized from both width and height so it always fits the pinned viewport */}
+          <ul className="pointer-events-auto grid w-[min(86vw,44vh)] shrink-0 grid-cols-2 gap-3 md:w-[min(34vw,50vh)] md:gap-4">
             {WORKS.map((w) => (
               <li
                 key={w.src}
-                className="group relative aspect-[4/5] overflow-hidden bg-beige shadow-[0_18px_40px_-18px_rgba(36,35,31,0.45)] [&:nth-child(even)]:translate-y-8"
+                className="relative aspect-square shadow-[0_18px_40px_-18px_rgba(36,35,31,0.45)] md:aspect-[4/5] md:[&:nth-child(even)]:translate-y-8"
               >
-                <Image
-                  src={w.src}
-                  alt={w.label}
-                  fill
-                  sizes="(min-width: 768px) 17vw, 0px"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/60 to-transparent px-3 pb-2.5 pt-8 text-[11px] uppercase tracking-[0.2em] text-ivory">
-                  {w.label}
-                </span>
+                <Link
+                  href={`/products/${w.slug}`}
+                  className="group relative block h-full w-full overflow-hidden bg-beige"
+                >
+                  <Image
+                    src={w.src}
+                    alt={w.label}
+                    fill
+                    sizes="(min-width: 768px) 17vw, 43vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                  <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/65 to-transparent px-3 pb-2 pt-8 text-[10px] uppercase tracking-[0.2em] text-ivory md:pb-2.5 md:text-[11px]">
+                    {w.label}
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>

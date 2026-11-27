@@ -41,7 +41,10 @@ export default function ProductShowcase() {
   };
 
   return (
-    <section id="collection" className="bg-ivory px-6 py-20 md:px-12 md:py-28">
+    <section
+      id="collection"
+      className="overflow-x-clip bg-ivory px-5 py-16 sm:px-6 md:px-12 md:py-28"
+    >
       <div className="mx-auto max-w-7xl">
         {/* header */}
         <div className="mb-10 flex flex-col justify-between gap-6 md:mb-14 md:flex-row md:items-end">
@@ -49,7 +52,7 @@ export default function ProductShowcase() {
             <p className="text-xs uppercase tracking-[0.25em] text-bronze">
               Our range
             </p>
-            <h2 className="h-display mt-3 text-5xl md:text-7xl">
+            <h2 className="h-display mt-3 text-4xl sm:text-5xl md:text-7xl">
               The collection
             </h2>
           </div>
@@ -62,22 +65,25 @@ export default function ProductShowcase() {
               className="group inline-flex items-center gap-2 border border-charcoal px-6 py-3 text-sm transition hover:bg-charcoal hover:text-ivory"
             >
               Shop all blinds
-              <ArrowRight size={16} className="transition group-hover:translate-x-1" />
+              <ArrowRight
+                size={16}
+                className="transition group-hover:translate-x-1"
+              />
             </Link>
           </div>
         </div>
 
         <div
-          className="grid gap-8 lg:grid-cols-12 lg:gap-14"
+          className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-14"
           onKeyDown={onKey}
         >
           {/* ---------- preview (first on mobile) ---------- */}
-          <div className="lg:order-2 lg:col-span-7">
+          <div className="min-w-0 lg:order-2 lg:col-span-7">
             <div
               className="relative overflow-hidden"
               style={{ background: p.tone, transition: "background .6s" }}
             >
-              <div className="relative aspect-[4/3] w-full sm:aspect-[16/11] lg:aspect-[4/3.4]">
+              <div className="relative aspect-[5/4] w-full sm:aspect-[16/10] lg:aspect-[4/3.4]">
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.div
                     key={p.slug}
@@ -101,12 +107,12 @@ export default function ProductShowcase() {
 
                 {/* gradient + counter */}
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal/55 via-transparent to-transparent" />
-                <span className="absolute left-5 top-4 font-serif text-sm tracking-widest text-ivory/90 md:left-7 md:top-6">
+                <span className="absolute left-4 top-5 font-serif text-xs tracking-widest text-ivory/90 sm:text-sm md:left-7 md:top-6">
                   {pad(active)} / {pad(total - 1)}
                 </span>
 
                 {/* arrows */}
-                <div className="absolute right-4 top-4 flex gap-2 md:right-6 md:top-5">
+                <div className="absolute right-3 top-3 flex gap-2 md:right-6 md:top-5">
                   {[
                     { d: -1, Icon: ArrowLeft, l: "Previous style" },
                     { d: 1, Icon: ArrowRight, l: "Next style" },
@@ -115,7 +121,7 @@ export default function ProductShowcase() {
                       key={l}
                       onClick={() => go(d)}
                       aria-label={l}
-                      className="grid h-10 w-10 place-items-center rounded-full bg-ivory/90 text-charcoal backdrop-blur transition hover:bg-ivory active:scale-95"
+                      className="grid h-9 w-9 place-items-center rounded-full bg-ivory/90 md:h-10 md:w-10 text-charcoal backdrop-blur transition hover:bg-ivory active:scale-95"
                     >
                       <Icon size={18} />
                     </button>
@@ -123,7 +129,7 @@ export default function ProductShowcase() {
                 </div>
 
                 {/* title overlay */}
-                <div className="absolute inset-x-0 bottom-0 p-5 text-ivory md:p-8">
+                <div className="absolute inset-x-0 bottom-0 p-4 text-ivory sm:p-6 md:p-8">
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.div
                       key={p.slug}
@@ -132,10 +138,10 @@ export default function ProductShowcase() {
                       exit={{ opacity: 0, y: -8 }}
                       transition={{ duration: 0.35 }}
                     >
-                      <h3 className="h-display text-3xl md:text-5xl">
+                      <h3 className="h-display text-2xl sm:text-4xl md:text-5xl">
                         {p.name}
                       </h3>
-                      <p className="mt-2 text-sm text-ivory/85 md:text-base">
+                      <p className="mt-1 line-clamp-2 text-xs text-ivory/85 sm:mt-2 sm:text-sm md:text-base">
                         {p.tagline}
                       </p>
                     </motion.div>
@@ -145,11 +151,11 @@ export default function ProductShowcase() {
             </div>
 
             {/* details */}
-            <div className="mt-6 flex min-h-[7.5rem] flex-col justify-between gap-5 md:flex-row md:items-start md:gap-10">
+            <div className="mt-5 flex flex-col justify-between gap-5 md:mt-6 md:min-h-[6.5rem] md:flex-row md:items-start md:gap-10">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.p
                   key={p.slug}
-                  className="max-w-xl leading-relaxed text-charcoal/80"
+                  className="max-w-xl text-sm leading-relaxed text-charcoal/80 sm:text-base"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
@@ -162,7 +168,7 @@ export default function ProductShowcase() {
               </AnimatePresence>
               <Link
                 href={`/products/${p.slug}`}
-                className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-charcoal px-6 py-3 text-sm text-ivory transition hover:bg-bronze"
+                className="group inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full bg-charcoal px-6 py-3.5 text-sm text-ivory transition hover:bg-bronze md:w-auto"
               >
                 Configure &amp; buy
                 <ArrowUpRight
@@ -174,13 +180,13 @@ export default function ProductShowcase() {
           </div>
 
           {/* ---------- selector ---------- */}
-          <div className="lg:order-1 lg:col-span-5">
+          <div className="min-w-0 lg:order-1 lg:col-span-5">
             {/* mobile / tablet: thumbnail rail */}
             <div
               ref={railRef}
               role="tablist"
               aria-label="Blind styles"
-              className="-mx-6 flex snap-x gap-3 overflow-x-auto px-6 pb-2 [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden"
+              className="-mx-5 flex snap-x gap-3 overflow-x-auto px-5 pb-2 sm:-mx-6 sm:px-6 md:-mx-12 md:px-12 [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden"
             >
               {products.map((x, i) => (
                 <button
@@ -188,7 +194,7 @@ export default function ProductShowcase() {
                   role="tab"
                   aria-selected={i === active}
                   onClick={() => setActive(i)}
-                  className={`group w-24 shrink-0 snap-center text-left transition ${
+                  className={`group w-[4.5rem] shrink-0 snap-center sm:w-24 md:w-28 text-left transition ${
                     i === active ? "opacity-100" : "opacity-60"
                   }`}
                 >
@@ -201,11 +207,11 @@ export default function ProductShowcase() {
                       src={`/images/products/${x.slug}.webp`}
                       alt=""
                       fill
-                      sizes="96px"
+                      sizes="112px"
                       className="object-cover"
                     />
                   </div>
-                  <span className="mt-2 block text-xs leading-tight">
+                  <span className="mt-2 block text-[11px] leading-tight sm:text-xs">
                     {x.name.replace(" Blinds", "")}
                   </span>
                 </button>
@@ -260,7 +266,11 @@ export default function ProductShowcase() {
                         <motion.span
                           layoutId="collection-underline"
                           className="absolute inset-x-0 -bottom-px h-px bg-charcoal"
-                          transition={{ type: "spring", stiffness: 400, damping: 36 }}
+                          transition={{
+                            type: "spring",
+                            stiffness: 400,
+                            damping: 36,
+                          }}
                         />
                       )}
                     </button>

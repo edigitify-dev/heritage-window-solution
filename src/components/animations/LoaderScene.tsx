@@ -169,7 +169,10 @@ function Blinds({
   const vw = viewport.width;
   const vh = viewport.height;
 
-  const n = size.width < 768 ? 10 : 14;
+  // phones: more (thinner) slats, a thinner pull cord and a smaller handle. Desktop is unchanged.
+  const small = size.width < 768;
+  // phones: 14 slats. desktop: 7 taller slats (slat height = screen height / n, so fewer slats are taller)
+  const n = small ? 14 : 7;
 
   const s = (vh * 1.06) / n;
   const H = s * n;
@@ -207,7 +210,12 @@ function Blinds({
   const closedTilt = 1.2;
   const openTilt = 0.06;
 
-  const ropeX = vw / 2 - THREE.MathUtils.clamp(vw * 0.08, 0.55, 0.95);
+  // phones: sit the pull rope between the right support cord (at 0.336 * viewport width) and the screen edge,
+  // so it no longer overlaps that cord. Desktop keeps its original position.
+  // Desktop: the rope sits closer to the camera than the blind (perspective pushes it outwards),
+  // so it is placed relative to the viewport width (like phones) instead of a fixed offset from the edge.
+  // 0.40 keeps it between the right support cord (0.336) and the screen edge (0.5), fully on screen.
+  const ropeX = small ? vw * 0.43 : vw * 0.4;
 
   const ropeRest = -vh * 0.02;
   const ropeTravel = vh * 0.2;
@@ -355,13 +363,15 @@ function Blinds({
 
       {/* Pull rope */}
       <mesh ref={rope} castShadow>
-        <cylinderGeometry args={[0.04, 0.04, 1, 12]} />
+        <cylinderGeometry
+          args={[small ? 0.014 : 0.04, small ? 0.014 : 0.04, 1, 12]}
+        />
 
         <meshStandardMaterial color="#4A3E2E" roughness={0.8} />
       </mesh>
 
       {/* Pull knob */}
-      <group ref={knob}>
+      <group ref={knob} scale={small ? 0.45 : 1}>
         <mesh position={[0, -0.04, 0]} castShadow>
           <cylinderGeometry args={[0.055, 0.085, 0.2, 20]} />
 

@@ -5,6 +5,8 @@ import SmoothScroll from "@/components/animations/SmoothScroll";
 import Navbar from "@/components/layout/Navbar";
 import Loader from "@/components/animations/Loader";
 import Footer from "@/components/layout/Footer";
+import { CartProvider } from "@/lib/cart";
+import CartDrawer from "@/components/shop/CartDrawer";
 const serif = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["300", "400", "500"],
@@ -34,11 +36,14 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body suppressHydrationWarning>
-        <Loader />
-        <SmoothScroll />
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
+        <CartProvider>
+          <Loader />
+          <SmoothScroll />
+          <Navbar />
+          <main>{children}</main>
+          <Footer />
+          <CartDrawer />
+        </CartProvider>
       </body>
     </html>
   );

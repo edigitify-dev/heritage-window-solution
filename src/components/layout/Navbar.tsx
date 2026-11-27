@@ -1,14 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useCart } from "@/lib/cart";
 import { useEffect, useState } from "react";
 import { BUSINESS } from "@/data/products";
 import Image from "next/image";
 
 const LINKS = [
-  { label: "Collection", id: "collection" },
-  { label: "Design your window", id: "configurator" },
-  { label: "Enquire", id: "enquire" },
+  { label: "Shop", id: "collection", href: "/collections" },
+  { label: "Design your window", id: "configurator", href: "/#configurator" },
+  { label: "Enquire", id: "enquire", href: "/#enquire" },
 ];
 
 export default function Navbar() {
@@ -16,6 +18,10 @@ export default function Navbar() {
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string>("");
+  const pathname = usePathname();
+  const { count, openDrawer } = useCart();
+  // inner pages have light backgrounds, so the bar must always use its solid dark style there
+  const solid = scrolled || pathname !== "/";
 
   // Scrolled state + hide on scroll down / show on scroll up
   useEffect(() => {
@@ -66,11 +72,11 @@ export default function Navbar() {
       <header
         className={`fixed inset-x-0 top-0 z-50 flex justify-center px-4 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:px-6 ${
           hidden && !open ? "-translate-y-full" : "translate-y-0"
-        } ${scrolled ? "pt-3" : "pt-5"}`}
+        } ${solid ? "pt-3" : "pt-5"}`}
       >
         <div
           className={`flex w-full items-center justify-between text-ivory transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            scrolled
+            solid
               ? "max-w-5xl rounded-full border border-white/15 bg-black/45 py-2.5 pl-6 pr-2.5 shadow-[0_8px_40px_-12px_rgba(0,0,0,0.6)] backdrop-blur-xl"
               : "max-w-full border border-transparent bg-transparent px-2 py-2.5 md:px-6"
           }`}
@@ -105,11 +111,11 @@ export default function Navbar() {
             aria-label="Primary"
           >
             {LINKS.map((l) => {
-              const isActive = active === l.id;
+              const isActive = pathname.startsWith("/collections") || pathname.startsWith("/products") ? l.href === "/collections" : active === l.id;
               return (
                 <Link
                   key={l.id}
-                  href={`/#${l.id}`}
+                  href={l.href}
                   className="group relative px-4 py-2 tracking-wide"
                 >
                   <span
@@ -135,6 +141,18 @@ export default function Navbar() {
 
           {/* Right side: call button + hamburger */}
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={openDrawer}
+              aria-label={`Open cart, ${count} items`}
+              className="relative grid h-11 w-11 place-items-center rounded-full border border-white/20 transition hover:bg-white/10"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>
+              {count > 0 && (
+                <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-[#d2232a] px-1 text-[11px] font-semibold text-white">{count}</span>
+              )}
+            </button>
+
             <a
               href={`tel:+${BUSINESS.whatsapp}`}
               className="hidden items-center gap-2 rounded-full bg-ivory px-5 py-2.5 text-sm font-medium text-black transition-transform duration-300 hover:scale-[1.03] active:scale-95 md:inline-flex"
@@ -195,7 +213,7 @@ export default function Navbar() {
           {LINKS.map((l, i) => (
             <Link
               key={l.id}
-              href={`/#${l.id}`}
+              href={l.href}
               onClick={() => setOpen(false)}
               className={`group flex items-baseline gap-4 border-b border-white/10 py-5 font-serif text-4xl transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 open ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"

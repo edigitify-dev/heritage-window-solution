@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html {
+  background: #f5f2ec;
+  color: #24231f;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+:focus-visible {
+  outline: 2px solid #9a8264;
+  outline-offset: 3px;
+}
+.h-display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+.word > span {
+  display: inline-block;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+html:not([data-loaded]) .word > span {
+  transform: translateY(110%);
+}
+html:not([data-loaded]) .hero-fade {
+  opacity: 0;
+}
+
+/* Cinematic hero: the fixed navigation recedes while the camera is exploring the product */
+body > header {
+  transition: opacity 0.6s ease;
+}
+html[data-cine-immersive] body > header {
+  opacity: 0;
+  pointer-events: none;
+}
+html[data-cine-immersive] body > header:focus-within {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* soft dark halo that follows the text block only */
+.text-scrim {
+  position: relative;
+  isolation: isolate;
+}
+.text-scrim::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -2.5rem -4rem -2.5rem -3rem;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 40% 50%,
+    rgba(36, 30, 22, 0.6) 0%,
+    rgba(36, 30, 22, 0.4) 40%,
+    rgba(36, 30, 22, 0) 72%
+  );
+  filter: blur(20px);
+}
+/* extra edge definition on the glyphs themselves */
+.text-scrim :is(h2, h3, p, span) {
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 2px 22px rgba(0, 0, 0, 0.4);
+}

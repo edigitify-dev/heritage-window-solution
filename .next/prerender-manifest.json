@@ -1,1 +1,11 @@
-{"version":4,"routes":{"/products/zebra-blinds":{},"/products/roller-blinds":{},"/products/vertical-blinds":{},"/products/honeycomb-blinds":{},"/products/cellular-blinds":{},"/products/roman-blinds":{},"/products/wooden-blinds":{},"/products/triple-shade-blinds":{},"/products/motorised-blinds":{},"/products/customised-blinds":{}},"dynamicRoutes":{"/products/[slug]":{"dataRoute":null,"dataRouteRegex":null,"fallback":null,"fallbackRevalidate":false,"fallbackSourceRoute":"/products/[slug]","routeRegex":"^\\/products\\/([^/]+?)(?:\\/)?$","allowHeader":[]}},"notFoundRoutes":[],"preview":{"previewModeId":"977cc8cef21758c55bed1f44fdb8bd23","previewModeSigningKey":"0703045084bc53e68685ddbb3a62f1c499a6b5ca83faa7abd3ea67e2fa64a99c","previewModeEncryptionKey":"dce7388567715b7607b79b3fbe48dd4dd12b2ec11ed6a08985248f0c3bba0105"}}
+{
+  "version": 4,
+  "routes": {},
+  "dynamicRoutes": {},
+  "notFoundRoutes": [],
+  "preview": {
+    "previewModeId": "816f248c7cec6474285dee14f024fcd3",
+    "previewModeSigningKey": "e2844dd23d1d4e53bbe3cc88404b5c537434b7d7a92976d9a3a4d6256e91157b",
+    "previewModeEncryptionKey": "e6c83ae3d3f172cd956396485b956d60b70070dc100537b74cc646c7df44212b"
+  }
+}

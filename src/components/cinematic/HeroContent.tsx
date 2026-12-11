@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import type { Dispatch, ReactNode, SetStateAction } from "react";
 
 export const MODES = { Privacy: 1.28, Balanced: 0.56, Open: 0 } as const; // slat tilt (rad) per light mode
@@ -137,7 +138,7 @@ export default function HeroContent({
           </p>
 
           <div className="hero-fade mt-9 flex flex-wrap items-center gap-4">
-            <a
+            <Link
               href="/collections"
               className="group inline-flex items-center gap-5 rounded-full bg-[#f8e5cd] py-1 pl-6 pr-2 text-sm font-medium text-charcoal transition-transform duration-300 hover:scale-[1.02] active:scale-95"
             >
@@ -147,7 +148,7 @@ export default function HeroContent({
                   <path d="M5 12h14M13 6l6 6-6 6" />
                 </Icon>
               </span>
-            </a>
+            </Link>
             <a
               href="#about"
               className="inline-flex items-center gap-3 rounded-full border border-ivory/40 px-6 py-3 text-sm text-ivory backdrop-blur-sm transition-colors duration-300 hover:bg-ivory/10"

@@ -1,6 +1,7 @@
 "use client";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import type { Progress } from "./LoaderScene";
 const LoaderScene = dynamic(() => import("./LoaderScene"), { ssr: false });
@@ -10,7 +11,10 @@ const LoaderScene = dynamic(() => import("./LoaderScene"), { ssr: false });
  * -> rope pulls itself -> slats tilt open -> blind lifts off the top -> hero starts.
  */
 export default function Loader() {
+  const pathname = usePathname();
   const [done, setDone] = useState(false);
+  const tlRef = useRef<gsap.core.Timeline | null>(null);
+  const fast = useRef(false);
   const prog = useRef<Progress>({ open: 0, lift: 0, pull: 0 });
   const cover = useRef<HTMLDivElement>(null),
     wrap = useRef<HTMLDivElement>(null);
@@ -22,11 +26,25 @@ export default function Loader() {
       html.dataset.loaded = "1";
       window.dispatchEvent(new Event("loader-done"));
     };
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // the long intro only plays on the home page, once per visit (add ?intro to the URL to replay it)
+    let seen = false;
+    try {
+      seen =
+        sessionStorage.getItem("hws-intro") === "1" &&
+        !new URLSearchParams(location.search).has("intro");
+    } catch {}
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      pathname !== "/" ||
+      seen
+    ) {
       finish();
       setDone(true);
       return;
     }
+    try {
+      sessionStorage.setItem("hws-intro", "1");
+    } catch {}
     html.style.overflow = "hidden";
     window.scrollTo(0, 0);
     let tl: gsap.core.Timeline | undefined,
@@ -81,6 +99,8 @@ export default function Loader() {
             3.9,
           )
           .call(finish, [], 5.1);
+        tlRef.current = tl;
+        if (fast.current) tl.timeScale(5);
       },
     );
     return () => {
@@ -92,15 +112,27 @@ export default function Loader() {
 
   if (done) return null;
   return (
-    <div aria-hidden="true" className="fixed inset-0 z-[100]">
-      <div ref={cover} className="absolute inset-0 bg-beige" />
-      <div
-        ref={wrap}
-        className="absolute inset-0 will-change-[filter,opacity]"
-        style={{ opacity: 0, filter: "blur(16px)", transform: "scale(1.03)" }}
-      >
-        <LoaderScene prog={prog} onReady={() => sceneReady.current()} />
+    <div className="fixed inset-0 z-[100]">
+      <div aria-hidden="true" className="absolute inset-0">
+        <div ref={cover} className="absolute inset-0 bg-beige" />
+        <div
+          ref={wrap}
+          className="absolute inset-0 will-change-[filter,opacity]"
+          style={{ opacity: 0, filter: "blur(16px)", transform: "scale(1.03)" }}
+        >
+          <LoaderScene prog={prog} onReady={() => sceneReady.current()} />
+        </div>
       </div>
+      <button
+        type="button"
+        onClick={() => {
+          fast.current = true;
+          tlRef.current?.timeScale(5);
+        }}
+        className="animate-fade-late absolute bottom-8 left-1/2 -translate-x-1/2 rounded-full bg-ivory/70 px-5 py-2 text-[11px] uppercase tracking-[0.22em] text-charcoal/80 backdrop-blur transition-colors hover:bg-ivory"
+      >
+        Skip intro
+      </button>
     </div>
   );
 }

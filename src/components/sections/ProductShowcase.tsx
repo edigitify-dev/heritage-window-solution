@@ -11,6 +11,12 @@ const pad = (n: number) => String(n + 1).padStart(2, "0");
 export default function ProductShowcase() {
   const [active, setActive] = useState(0);
   const railRef = useRef<HTMLDivElement>(null);
+  const hoverTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const intent = (i: number) => {
+    clearTimeout(hoverTimer.current);
+    hoverTimer.current = setTimeout(() => setActive(i), 120);
+  };
+  useEffect(() => () => clearTimeout(hoverTimer.current), []);
   const total = products.length;
   const p = products[active];
 
@@ -234,8 +240,9 @@ export default function ProductShowcase() {
                       aria-selected={on}
                       tabIndex={on ? 0 : -1}
                       onClick={() => setActive(i)}
-                      onMouseEnter={() => setActive(i)}
-                      onFocus={() => setActive(i)}
+                      onMouseEnter={() => intent(i)}
+                      onMouseLeave={() => clearTimeout(hoverTimer.current)}
+                      onFocus={() => { clearTimeout(hoverTimer.current); setActive(i); }}
                       className="group relative flex w-full items-center gap-5 py-[0.95rem] text-left"
                     >
                       <span

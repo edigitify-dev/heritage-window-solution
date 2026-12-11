@@ -6,11 +6,12 @@ import { useCart } from "@/lib/cart";
 import { useEffect, useState } from "react";
 import { BUSINESS } from "@/data/products";
 import Image from "next/image";
+import { lockScroll, unlockScroll } from "@/lib/scrollLock";
 
 const LINKS = [
   { label: "Shop", id: "collection", href: "/collections" },
-  { label: "Design your window", id: "configurator", href: "/#configurator" },
-  { label: "Enquire", id: "enquire", href: "/#enquire" },
+  { label: "About", id: "about", href: "/#about" },
+  { label: "Contact", id: "contact", href: "#contact" },
 ];
 
 export default function Navbar() {
@@ -26,20 +27,40 @@ export default function Navbar() {
   // Scrolled state + hide on scroll down / show on scroll up
   useEffect(() => {
     let lastY = window.scrollY;
+    const html = document.documentElement;
+    // during the pinned 3D journey the bar is normally hidden; scrolling up or touching the top edge brings it back
+    const peek = (on: boolean) => html.toggleAttribute("data-nav-peek", on);
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 24);
-      if (y > lastY && y > 160) setHidden(true);
-      else if (y < lastY) setHidden(false);
+      if (y > lastY && y > 160) {
+        setHidden(true);
+        peek(false);
+      } else if (y < lastY - 2) {
+        setHidden(false);
+        peek(true);
+      }
       lastY = y;
+    };
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType === "mouse" && e.clientY < 64) {
+        setHidden(false);
+        peek(true);
+      }
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pointermove", onMove);
+      peek(false);
+    };
   }, []);
 
   // Highlight the section currently in view
   useEffect(() => {
+    setActive("");
     const sections = LINKS.map((l) => document.getElementById(l.id)).filter(
       Boolean,
     ) as HTMLElement[];
@@ -54,15 +75,19 @@ export default function Navbar() {
     );
     sections.forEach((s) => io.observe(s));
     return () => io.disconnect();
-  }, []);
+  }, [pathname]);
+
+  // close the mobile menu whenever the route changes
+  useEffect(() => setOpen(false), [pathname]);
 
   // Lock body scroll + close on Escape when mobile menu is open
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    lockScroll();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = "";
+      unlockScroll();
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
@@ -88,7 +113,7 @@ export default function Navbar() {
             className="group flex items-center gap-3"
             onClick={() => setOpen(false)}
           >
-            <Image src={"/logos/logo.png"} alt="" width={40} height={40} />
+            <Image src="/logos/logo.webp" alt="" width={40} height={40} priority />
 
             <span className="flex flex-col leading-none">
               <span className="block whitespace-nowrap font-sans text-[22px] font-bold uppercase leading-none tracking-tight">
@@ -208,6 +233,7 @@ export default function Navbar() {
             : "pointer-events-none opacity-0"
         }`}
         aria-hidden={!open}
+        inert={!open}
       >
         <nav className="flex flex-col gap-2" aria-label="Mobile">
           {LINKS.map((l, i) => (

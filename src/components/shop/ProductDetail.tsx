@@ -51,8 +51,10 @@ export default function ProductDetail({ product: p, related }: { product: ShopPr
   const submit = (buy: boolean) => {
     setTouched(true);
     if (!price) return;
-    add(line());
-    if (buy) router.push("/checkout");
+    if (buy) {
+      add(line(), { open: false });
+      router.push("/checkout");
+    } else add(line());
   };
 
   const field = (bad: boolean) =>

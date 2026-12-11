@@ -8,7 +8,7 @@ export type CartLine = {
 };
 type Ctx = {
   lines: CartLine[]; count: number; subtotal: number; hydrated: boolean; drawer: boolean;
-  add: (l: Omit<CartLine, "id">) => void; remove: (id: string) => void; setQty: (id: string, q: number) => void;
+  add: (l: Omit<CartLine, "id">, opts?: { open?: boolean }) => void; remove: (id: string) => void; setQty: (id: string, q: number) => void;
   clear: () => void; openDrawer: () => void; closeDrawer: () => void;
 };
 const CartCtx = createContext<Ctx | null>(null);
@@ -23,18 +23,27 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     try { const raw = localStorage.getItem(KEY); if (raw) setLines(JSON.parse(raw)); } catch {}
     setHydrated(true);
   }, []);
+  // keep several tabs in step
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key !== KEY || !e.newValue) return;
+      try { setLines(JSON.parse(e.newValue)); } catch {}
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
   useEffect(() => {
     if (!hydrated) return;
     try { localStorage.setItem(KEY, JSON.stringify(lines)); } catch {}
   }, [lines, hydrated]);
 
-  const add: Ctx["add"] = useCallback((l) => {
+  const add: Ctx["add"] = useCallback((l, opts) => {
     const id = [l.slug, l.colour, l.variant, l.control, l.mount, l.width, l.height, l.unit].join("|");
     setLines((cur) => {
       const hit = cur.find((x) => x.id === id);
       return hit ? cur.map((x) => (x.id === id ? { ...x, qty: Math.min(x.qty + l.qty, 20) } : x)) : [...cur, { ...l, id }];
     });
-    setDrawer(true);
+    if (opts?.open !== false) setDrawer(true);
   }, []);
   const value = useMemo<Ctx>(() => ({
     lines, hydrated, drawer,

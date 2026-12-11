@@ -27,7 +27,11 @@ export default function CheckoutPage() {
     if (!v("city")) err.city = "Enter your city.";
     if (!/^\d{6}$/.test(v("pin"))) err.pin = "Enter a 6-digit PIN code.";
     setErrors(err);
-    if (Object.keys(err).length) return;
+    const keys = Object.keys(err);
+    if (keys.length) {
+      (e.currentTarget.elements.namedItem(keys[0]) as HTMLElement | null)?.focus();
+      return;
+    }
 
     const ref = "HWS-" + Date.now().toString(36).toUpperCase();
     const text = [

@@ -22,12 +22,12 @@ export default function ProductCard({ p, priority = false }: { p: ShopProduct; p
           Configure &amp; buy <ArrowUpRight size={16} />
         </span>
       </div>
-      <div className="mt-4 flex items-start justify-between gap-4">
+      <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
         <div className="min-w-0">
-          <h3 className="font-serif text-2xl leading-tight">{p.name}</h3>
+          <h3 className="font-serif text-xl leading-tight sm:text-2xl">{p.name}</h3>
           <p className="mt-1 truncate text-sm text-charcoal/60">{p.tagline}</p>
         </div>
-        <p className="shrink-0 text-right text-sm">
+        <p className="shrink-0 text-sm sm:text-right">
           <span className="block text-[11px] uppercase tracking-wider text-charcoal/50">From</span>
           <span className="font-medium">{rupee(p.rate)}</span>
           <span className="text-charcoal/50"> /sq ft</span>

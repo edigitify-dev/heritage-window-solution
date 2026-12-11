@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/animations/SmoothScroll";
@@ -23,7 +23,15 @@ export const metadata: Metadata = {
   title: "Heritage Window Solutions | Custom window blinds",
   description:
     "Custom-made window blinds for residential and commercial spaces.",
+  openGraph: {
+    title: "Heritage Window Solutions | Custom window blinds",
+    description:
+      "Made-to-measure blinds for homes and workspaces. Choose a style, enter your window size and order online.",
+    type: "website",
+    siteName: "Heritage Window Solutions",
+  },
 };
+export const viewport: Viewport = { themeColor: "#F5F2EC" };
 export default function RootLayout({
   children,
 }: {
@@ -36,11 +44,19 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body suppressHydrationWarning>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:bg-ivory focus:px-4 focus:py-2 focus:text-sm focus:text-charcoal"
+        >
+          Skip to content
+        </a>
         <CartProvider>
           <Loader />
           <SmoothScroll />
           <Navbar />
-          <main>{children}</main>
+          <main id="main" tabIndex={-1} className="outline-none">
+            {children}
+          </main>
           <Footer />
           <CartDrawer />
         </CartProvider>

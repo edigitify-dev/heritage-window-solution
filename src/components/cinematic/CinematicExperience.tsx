@@ -1,5 +1,6 @@
 "use client";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import {
   useCallback,
   useEffect,
@@ -202,7 +203,8 @@ export default function CinematicExperience() {
       }
 
       // canvas blur masks the long whip-pans; veil melts the end into the next section
-      const b = Math.round(smp.blur * 4) / 4;
+      // a full-screen CSS blur is costly on weak GPUs: the lite tier skips it
+      const b = tier === "lite" ? 0 : Math.round(smp.blur * 4) / 4;
       if (wrap.current && b !== lastBlur) {
         lastBlur = b;
         wrap.current.style.filter = b > 0.1 ? `blur(${b}px)` : "none";
@@ -264,10 +266,20 @@ export default function CinematicExperience() {
       <div className="relative">
         <section
           ref={root}
-          className="relative h-screen min-h-[640px] overflow-hidden bg-charcoal text-ivory"
+          className="relative h-svh min-h-[640px] overflow-hidden bg-charcoal text-ivory"
           aria-label="Heritage window blinds, explored in detail"
         >
           <div className="absolute inset-0 bg-[linear-gradient(135deg,#3a2e22,#24231F_60%,#14110d)]" />
+          {tier === "static" && (
+            <Image
+              src="/images/hero/intro-window.webp"
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover opacity-60"
+            />
+          )}
           {cinematic && (
             <div
               ref={wrap}

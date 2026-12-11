@@ -7,7 +7,10 @@ export function generateStaticParams() { return products.map((p) => ({ slug: p.s
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const p = products.find((x) => x.slug === slug);
-  return { title: p ? `${p.name} | Heritage Window Solutions` : "Product" };
+  return {
+    title: p ? `${p.name} | Heritage Window Solutions` : "Product",
+    description: p ? (p.verified ? p.description : `Made-to-measure ${p.name.toLowerCase()}. ${p.tagline}`) : undefined,
+  };
 }
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

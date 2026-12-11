@@ -132,7 +132,7 @@ export default function CollectionsClient() {
 
             {list.length ? (
               <ul className="grid grid-cols-2 gap-x-5 gap-y-10 xl:grid-cols-3">
-                {list.map((p, i) => <li key={p.slug}><ProductCard p={p} priority={i < 3} /></li>)}
+                {list.map((p, i) => <li key={p.slug} className="animate-reveal" style={{ animationDelay: `${Math.min(i, 8) * 45}ms` }}><ProductCard p={p} priority={i < 3} /></li>)}
               </ul>
             ) : (
               <div className="py-24 text-center">
